@@ -1,0 +1,630 @@
+{
+ "bot": "Ovozli_postbot",
+ "publish": true,
+ "channels": [
+  -1001171367372,
+  -1001545068707,
+  -1003750593015,
+  -1003932761100
+ ],
+ "required": [
+  {
+   "chat_id": -1001171367372,
+   "username": "URDU_PRESSA",
+   "title": "UrDU • УрГУ • UrSU",
+   "from": 1798556524,
+   "posts": [
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    18,
+    19,
+    21,
+    22,
+    27,
+    31,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46
+   ]
+  },
+  {
+   "chat_id": -1001545068707,
+   "username": "UrDU_YOSHLAR_RASMIY",
+   "title": "UrDU YOŞLARI | RASMIY",
+   "from": 1798556524,
+   "posts": [
+    43,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    18,
+    19,
+    21,
+    22,
+    27,
+    31,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46
+   ]
+  },
+  {
+   "chat_id": -1003750593015,
+   "username": "UrDU_YI",
+   "title": "UrDU | Yoşlar ittifoqi",
+   "from": 1798556524,
+   "posts": [
+    43
+   ]
+  },
+  {
+   "chat_id": -1003932761100,
+   "username": "Erimbetov_Muxammad",
+   "title": "Erimbetov Muxammad",
+   "from": 1798556524,
+   "posts": [
+    43,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    18,
+    19,
+    21,
+    22,
+    27,
+    31,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46
+   ]
+  },
+  {
+   "chat_id": -1003950896285,
+   "username": "durdimatovmansur",
+   "title": "Mansur Durdimatov",
+   "from": 1798556524,
+   "posts": [
+    43,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    18,
+    19,
+    21,
+    22,
+    27,
+    31,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    44,
+    45,
+    46
+   ]
+  }
+ ],
+ "base": {
+  "here": 1941,
+  "gone": 54,
+  "total": 1995,
+  "day": 670,
+  "week": 670,
+  "live": 697,
+  "votes": 2184,
+  "extra": 5,
+  "people": 1959,
+  "removed": 208,
+  "flow": {
+   "-1001171367372": [
+    291,
+    48
+   ],
+   "-1003750593015": [
+    32,
+    8
+   ]
+  }
+ },
+ "posts": [
+  {
+   "post": 43,
+   "chat_id": -1001171367372,
+   "message_id": 93329,
+   "username": "URDU_PRESSA",
+   "kind": "vote",
+   "title": "«Yilning eng yaxshi fakulteti – 2026» tanlovi",
+   "options": [
+    {
+     "id": 129,
+     "text": "Iqtisodiyot fakulteti",
+     "n": 187
+    },
+    {
+     "id": 130,
+     "text": "Fizika-matematika fakulteti",
+     "n": 151
+    },
+    {
+     "id": 131,
+     "text": "Tabiiy va qişloq xöjaligi…",
+     "n": 97
+    },
+    {
+     "id": 132,
+     "text": "Xorijiy filologiya fakulteti",
+     "n": 105
+    },
+    {
+     "id": 133,
+     "text": "Filologiya fakulteti",
+     "n": 339
+    },
+    {
+     "id": 134,
+     "text": "Texnika fakulteti",
+     "n": 140
+    },
+    {
+     "id": 135,
+     "text": "Kimyoviy texnologiya fakulteti",
+     "n": 84
+    },
+    {
+     "id": 136,
+     "text": "Intellektual ilmlar va texnolog…",
+     "n": 433,
+     "bonus": 140
+    },
+    {
+     "id": 137,
+     "text": "Sport faoliyati fakulteti",
+     "n": 28
+    },
+    {
+     "id": 138,
+     "text": "Psixologiya va san'at fakulteti",
+     "n": 88
+    },
+    {
+     "id": 139,
+     "text": "Tarix va huquq fakulteti",
+     "n": 178
+    }
+   ],
+   "channel": "UrDU • УрГУ • UrSU"
+  },
+  {
+   "post": 8,
+   "chat_id": -1003750593015,
+   "message_id": 1045,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Rozmetova Barno",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 16,
+     "text": "❤️",
+     "n": 14
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 9,
+   "chat_id": -1003750593015,
+   "message_id": 1046,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Eşçanova Şirin",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 17,
+     "text": "❤️",
+     "n": 47
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 10,
+   "chat_id": -1003750593015,
+   "message_id": 1047,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Şonazarova Parizod",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 18,
+     "text": "❤️",
+     "n": 11
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 12,
+   "chat_id": -1003750593015,
+   "message_id": 1048,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Kenjayeva Gulnoza",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 20,
+     "text": "❤️",
+     "n": 30
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 13,
+   "chat_id": -1003750593015,
+   "message_id": 1049,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Islombayev Javohir",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 21,
+     "text": "❤️",
+     "n": 19
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 14,
+   "chat_id": -1003750593015,
+   "message_id": 1050,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Хайитова Хурсандой",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 22,
+     "text": "❤️",
+     "n": 10
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 16,
+   "chat_id": -1003750593015,
+   "message_id": 1051,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Atabekov Suhrobbek",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 34,
+     "text": "❤️",
+     "n": 85
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 18,
+   "chat_id": -1003750593015,
+   "message_id": 1052,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Filologiya, 2601-guruh",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 46,
+     "text": "❤️",
+     "n": 17
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 19,
+   "chat_id": -1003750593015,
+   "message_id": 1053,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Ravşonbekova Sabohat",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 47,
+     "text": "❤️",
+     "n": 19
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 21,
+   "chat_id": -1003750593015,
+   "message_id": 1054,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Soatboyeva Ruhşona",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 59,
+     "text": "❤️",
+     "n": 32
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 22,
+   "chat_id": -1003750593015,
+   "message_id": 1055,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Qadamboyev Ollabergan",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 60,
+     "text": "❤️",
+     "n": 37
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 27,
+   "chat_id": -1003750593015,
+   "message_id": 1057,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Amanboyeva Asalxon",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 86,
+     "text": "❤️",
+     "n": 8
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 31,
+   "chat_id": -1003750593015,
+   "message_id": 1058,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Jumanazarova Ruhşona",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 93,
+     "text": "❤️",
+     "n": 15
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 36,
+   "chat_id": -1003750593015,
+   "message_id": 1059,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Panoyev Jaloliddin",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 122,
+     "text": "❤️",
+     "n": 12
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 37,
+   "chat_id": -1003750593015,
+   "message_id": 1060,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Egamova Maftuna",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 123,
+     "text": "❤️",
+     "n": 29
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 38,
+   "chat_id": -1003750593015,
+   "message_id": 1061,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Sultanov Otabek",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 124,
+     "text": "❤️",
+     "n": 11
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 39,
+   "chat_id": -1003750593015,
+   "message_id": 1064,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Psixologiya va sanʼat, 261-guruh",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 125,
+     "text": "❤️",
+     "n": 9
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 40,
+   "chat_id": -1003750593015,
+   "message_id": 1066,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Rahimova Diyora",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 126,
+     "text": "❤️",
+     "n": 9
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 41,
+   "chat_id": -1003750593015,
+   "message_id": 1067,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Botirova Guliston",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 127,
+     "text": "❤️",
+     "n": 29
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 42,
+   "chat_id": -1003750593015,
+   "message_id": 1068,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Madirimova Farangiz",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 128,
+     "text": "❤️",
+     "n": 41
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 44,
+   "chat_id": -1003750593015,
+   "message_id": 1069,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Şomurodova Nozima",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 140,
+     "text": "❤️",
+     "n": 11
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 45,
+   "chat_id": -1003750593015,
+   "message_id": 1070,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Soporboyeva Muslima",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 141,
+     "text": "❤️",
+     "n": 6
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  },
+  {
+   "post": 46,
+   "chat_id": -1003750593015,
+   "message_id": 1071,
+   "username": "UrDU_YI",
+   "kind": "like",
+   "title": "Iskandarova Pokiza",
+   "contest": "Ovoz — mening isteʼdodim",
+   "options": [
+    {
+     "id": 142,
+     "text": "❤️",
+     "n": 6
+    }
+   ],
+   "channel": "UrDU | Yoşlar ittifoqi"
+  }
+ ]
+}

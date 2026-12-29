@@ -1,0 +1,11 @@
+{
+  "name": "ovoz-bot",
+  "private": true,
+  "scripts": {
+    "start": "node --no-warnings start.js",
+    "test": "node --no-warnings --test --test-force-exit test.js test-natija.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

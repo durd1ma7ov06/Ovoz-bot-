@@ -1,0 +1,32 @@
+OVOZ BOTINI BOSHQA SERVERGA KO'CHIRISH
+
+Kerak: doim yoqiq server (masalan, Ubuntu VPS, 1 GB xotira yetadi) va Docker YOKI Node.js 24.
+
+1. Zipni serverda /opt/ovoz-bot papkasiga oching.
+2. .env faylini oching va BOT_TOKEN= dan keyin @BotFather bergan tokenni yozing. Probelsiz.
+3. Ishga tushiring:
+
+   Docker bilan:
+     cd /opt/ovoz-bot
+     docker compose up -d --build
+     docker compose logs -f
+
+   Dockersiz (Node.js 24 o'rnatilgan bo'lsa):
+     cp /opt/ovoz-bot/ovoz-bot.service /etc/systemd/system/
+     systemctl daemon-reload
+     systemctl enable --now ovoz-bot
+     journalctl -u ovoz-bot -f
+
+BIRINCHI ISHGA TUSHGANDA bot o'zi:
+  - Cloudflare'dagi hamma ma'lumotni (postlar, ovozlar, odamlar, kanallar, adminlar, konkurslar) oladi;
+  - Cloudflare'dagi botni butunlay to'xtatadi;
+  - shu yerda davom ettiradi.
+Cloudflare kunlik chegarasi ochilmagan bo'lsa, "Kutilmoqda" deb yozadi va har daqiqada qayta urinadi. O'chirmang.
+"Bot ishga tushdi" yozuvi chiqsa, tayyor.
+
+To'xtab turgan paytdagi ovozlar Telegramda 24 soatgacha saqlanadi, bot ularni o'zi sanab chiqadi (bir oz vaqt oladi).
+
+MUHIM
+  - Botni faqat BITTA joyda yoqing. Ikki joyda yoqilsa, ikkalasi ham ishlamaydi.
+  - Hamma ma'lumot data/bot.db faylida. Zaxira uchun data papkasini nusxalab turing.
+  - .env faylini va zipni hech kimga bermang: token va ma'lumot kaliti shu yerda.

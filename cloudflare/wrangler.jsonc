@@ -1,0 +1,11 @@
+{
+  "name": "ovoz-bot",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "vars": { "PAUSED": "1" },
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "durable_objects": { "bindings": [{ "name": "BOT", "class_name": "BotObject" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BotObject"] }]
+}

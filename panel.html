@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ovoz boti</title>
+<style>
+  :root { --bg:#eef2f1; --card:#fff; --ink:#14211f; --soft:#5b6b68; --line:#d5dedc; --main:#0b7a6b; --track:#e0e8e6; --bad:#b3261e; color-scheme:light dark; }
+  @media (prefers-color-scheme:dark) { :root { --bg:#101716; --card:#192322; --ink:#e6eeec; --soft:#9aaba7; --line:#2c3a38; --main:#3cb8a4; --track:#2a3735; --bad:#ff8a80; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Segoe UI",system-ui,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 16px 64px; display:grid; gap:16px; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  h1 { font-size:26px; margin:0; } h2 { font-size:17px; margin:0 0 12px; } p { margin:0 0 12px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; min-width:0; }
+  .soft { color:var(--soft); font-size:14px; } .error { color:var(--bad); font-weight:600; margin:12px 0 0; }
+  #status { font-weight:600; } #status.on { color:var(--main); }
+  form, .row { display:flex; gap:8px; flex-wrap:wrap; }
+  input { flex:1 1 260px; min-width:0; padding:11px 12px; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); border-radius:8px; }
+  button { padding:11px 18px; font:inherit; font-weight:600; border-radius:8px; border:1px solid var(--line); background:transparent; color:inherit; cursor:pointer; }
+  button.main { background:var(--main); border-color:var(--main); color:var(--card); }
+  button:disabled { opacity:.5; cursor:default; }
+  :focus-visible { outline:2px solid var(--main); outline-offset:2px; }
+  a { color:var(--main); }
+  .post + .post { border-top:1px solid var(--line); margin-top:16px; padding-top:16px; }
+  .post strong { overflow-wrap:anywhere; }
+  .opt { display:flex; justify-content:space-between; gap:12px; margin-top:8px; font-variant-numeric:tabular-nums; }
+  .bar { height:8px; border-radius:4px; background:var(--track); overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--main); transition:width .4s; }
+  #logs { list-style:none; margin:0; padding:0; max-height:220px; overflow:auto; font-size:14px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Ovoz boti</h1><span id="status" role="status">Yuklanmoqda…</span></header>
+
+  <section>
+    <div id="setup">
+      <h2>Bot tokenini kiriting</h2>
+      <p class="soft">Telegramda @BotFather ga /newbot yozing va u bergan tokenni shu yerga qo‘ying. Token faqat shu kompyuterda, data papkasida saqlanadi.</p>
+      <form id="form">
+        <input id="token" type="password" autocomplete="off" spellcheck="false" aria-label="Bot tokeni" placeholder="123456789:AA…">
+        <button class="main">Ishga tushirish</button>
+      </form>
+    </div>
+    <div id="controls">
+      <p id="hint"></p>
+      <div class="row">
+        <button id="resume" class="main">Qayta yoqish</button>
+        <button id="stop">To‘xtatish</button>
+        <button id="forget">Tokenni o‘chirish</button>
+      </div>
+    </div>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section><h2>Kanallar</h2><div id="channels"></div></section>
+  <section><h2>Jonli natijalar</h2><div id="posts"></div></section>
+  <section><h2>Jurnal</h2><ul id="logs"></ul></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let actionError = null;
+
+function draw(s) {
+  $('status').textContent = s.busy ? 'Kuting…' : s.running ? '● Ishlayapti' : '○ To‘xtagan';
+  $('status').className = s.running ? 'on' : '';
+  $('setup').hidden = s.running || s.hasToken;
+  $('controls').hidden = !s.running && !s.hasToken;
+  $('resume').hidden = s.running;
+  $('stop').hidden = !s.running;
+  for (const b of document.querySelectorAll('button')) b.disabled = s.busy;
+
+  const hint = $('hint');
+  if (s.running) {
+    const a = el('a', '', '@' + s.username);
+    a.href = 'https://t.me/' + s.username; a.target = '_blank'; a.rel = 'noopener';
+    hint.replaceChildren('Telegramda ', a, ' ni oching va /start bosing. Post tayyorlash o‘sha yerda.');
+  } else hint.textContent = 'Token saqlangan, bot to‘xtagan.';
+
+  const err = actionError || s.error;
+  $('error').hidden = !err; $('error').textContent = err || '';
+
+  $('channels').replaceChildren(...(s.channels.length
+    ? s.channels.map((c) => el('div', '', c.title + (c.username ? ' (@' + c.username + ')' : '')))
+    : [el('div', 'soft', 'Hali kanal ulanmagan.')]));
+
+  const names = { active: 'Faol', closing: 'Yakuniy tekshiruv', closed: 'Yakunlangan', deleted: 'Kanaldan o‘chirilgan' };
+  $('posts').replaceChildren(...(s.posts.length ? s.posts.map((p) => {
+    const d = el('div', 'post');
+    d.append(el('strong', '', p.title));
+    const end = p.status === 'active' && p.endsAt ? ' · tugashi ' + new Date(p.endsAt).toLocaleString('uz') : '';
+    const info = el('div', 'soft', `${names[p.status]} · jami ${p.total} · bekor bo‘lgan ${p.removed}${end} · `);
+    const a = el('a', '', 'postni ochish'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
+    info.append(a); d.append(info);
+    for (const o of p.options) {
+      const pct = p.total ? Math.round(o.n * 100 / p.total) : 0;
+      const row = el('div', 'opt'); row.append(el('span', '', o.label), el('span', '', `${o.n} (${pct}%)`));
+      const bar = el('div', 'bar'), fill = el('i'); fill.style.width = pct + '%'; bar.append(fill);
+      d.append(row, bar);
+    }
+    return d;
+  }) : [el('div', 'soft', 'Hali post joylanmagan.')]));
+
+  $('logs').replaceChildren(...s.logs.map((l) => el('li', '', new Date(l.at).toLocaleTimeString('uz') + '  ' + l.text)));
+}
+
+async function refresh() {
+  try { draw(await (await fetch('/api/state')).json()); }
+  catch { $('status').textContent = '○ Dastur yopilgan'; $('status').className = ''; }
+}
+async function act(name, body) {
+  actionError = null;
+  for (const b of document.querySelectorAll('button')) b.disabled = true;
+  try {
+    const r = await fetch('/api/' + name, { method: 'POST', headers: { 'x-panel': '1' }, body: JSON.stringify(body || {}) });
+    const d = await r.json();
+    if (!r.ok) actionError = d.error;
+  } catch { actionError = 'Dastur bilan aloqa yo‘q. BOSHLASH.bat ni qayta oching.'; }
+  await refresh();
+}
+$('form').onsubmit = (e) => { e.preventDefault(); const token = $('token').value.trim(); $('token').value = ''; act('start', { token }); };
+$('resume').onclick = () => act('start');
+$('stop').onclick = () => act('stop');
+$('forget').onclick = () => { if (confirm('Saqlangan token o‘chirilsinmi? Bot to‘xtaydi.')) act('forget'); };
+refresh(); setInterval(refresh, 2000);
+</script>
+</body>
+</html>

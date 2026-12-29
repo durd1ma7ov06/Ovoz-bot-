@@ -1,0 +1,13 @@
+[Unit]
+Description=Ovoz bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/ovoz-bot
+ExecStart=/usr/bin/node --no-warnings start.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
